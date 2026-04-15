@@ -1,0 +1,21 @@
+services:
+  api:
+    build: .
+    container_name: api_jogos
+    ports:
+      - "8000:8000"
+    depends_on:
+      - mongo
+    environment:
+      - URL_BANCO=mongodb://mongo:27017
+
+  mongo:
+    image: mongo:6
+    container_name: mongo_jogos
+    ports:
+      - "27017:27017"
+    volumes:
+      - dados_mongo:/data/db
+
+volumes:
+  dados_mongo:
